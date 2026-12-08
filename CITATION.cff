@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Cite this mathematical supplement and the upstream works credited in NOTICE."
+title: "Shannon capacity of C13: 522-coordinate lower bound"
+authors:
+  - family-names: Sparks
+    given-names: Zach
+    affiliation: falsIF.ai
+date-released: 2026-12-08
+url: https://github.com/zpsparks2026/falsifai-c13-shannon-capacity
+type: software

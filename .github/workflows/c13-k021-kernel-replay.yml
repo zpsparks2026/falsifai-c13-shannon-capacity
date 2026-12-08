@@ -3,7 +3,7 @@ name: C13 K021 public kernel replay
 # before the actual standard-only physical proof and exact endpoint gate.
 on:
   push:
-    branches: ["publication/c13-k021-kernel-20261207", "main"]
+    branches: ["publication/c13-k021-kernel-20261207"]
     paths: ["verification/replay-source.json"]
   workflow_dispatch:
 permissions:
@@ -33,8 +33,12 @@ jobs:
           assert type(m["kernel_job_id"]) is int and m["kernel_job_id"]>0
           assert m["strict_lower_bound"]=="6.302931380183241298659005906785"
           PY
-          sha256sum -c SOURCE_SHA256SUMS
+          bash verify-source.sh
           test "$(cat lean-toolchain)" = leanprover/lean4:v4.36.0
+      - name: Reproduce generated physical proof from exact public pins
+        run: |
+          set -euo pipefail
+          bash regenerate.sh
       - name: Install exact Lean 4.36.0 compiler
         run: |
           set -euo pipefail
@@ -60,7 +64,7 @@ jobs:
             axioms-main.log
             axioms-endpoint.log
             verification-result.json
-            SOURCE_SHA256SUMS
+            SOURCE_BLOBS.tsv
             verification/replay-source.json
           if-no-files-found: warn
           retention-days: 30

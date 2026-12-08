@@ -1,0 +1,15 @@
+Lean certificate for Θ(C13) ≥ 6.302931380183241 (falsIF.ai: Zach Sparks, with Claude and ChatGPT).
+
+The ShannonBounds modules Defs, Lift, Flatten and Layered, and C13/BaseC13Data, C13/BaseC13Sets,
+C13/CycleC13 and C13/CapC13, are from "Lean-verified lower bounds for the Shannon capacity of odd cycles"
+by Pjotr Buys, Sven Polak and Jeroen Zuiddam. Copyright (c) 2026 Pjotr Buys, Sven Polak, Jeroen Zuiddam.
+Apache License 2.0. Upstream: https://github.com/spectra-research/shannon-capacity-lean @ aa21eeb12b75b0413d3fa9fb4208b5d0bf2c4d65.
+The C13 files are verbatim apart from their import lines and the mechanical substitution native_decide -> decide +kernel.
+
+Spec, CheckedTable and Composition, and the Lean 4.36.0 port of the ShannonBounds modules, are from
+Hallllllll/c11-shannon-capacity-lean4 @ 3326aab9a574d33f59ddbee9aefc8f88f1f538ff (Apache License 2.0).
+
+The C13 schedule is Long's CertC13b over the Buys-Polak-Zuiddam substitutions and base, as staged in
+emirhaninan/shannon-capacity-c7 @ a710d89afaf32cf1dd85c3b0c7cff556f1f49afb.
+
+C13/Tags, BaseNb, NbChk0-7, Chain, Sched, FinalData, FinalChk0-3, Final and Main are new (generated from certificate/ by generator/).

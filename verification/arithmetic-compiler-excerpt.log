@@ -1,0 +1,6 @@
+2026-12-08T03:25:02.4063056Z 'C13ReleaseArithmetic.rootBracket30' depends on axioms: [propext]
+2026-12-08T03:25:02.4099695Z 'C13ReleaseArithmetic.innerBracket31' depends on axioms: [propext]
+2026-12-08T03:25:02.4130165Z 'C13ReleaseArithmetic.innerLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T03:25:02.4140344Z 'C13ReleaseArithmetic.strictFromRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T03:25:02.8742289Z K021 exact 30-digit root and conditional strict capacity implication accepted; actual physical theorem separately required.
+2026-12-08T03:25:04.1976523Z SHA256 digest of uploaded artifact zip is 93fec9660dda26a56c3cf6b12a9cea0df679451f87546fe587cfe1138839db14

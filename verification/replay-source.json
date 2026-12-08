@@ -1,0 +1,11 @@
+{
+  "candidate_sha256": "a6b09f81b4321fa781f7ce0bced078755bb6b5be783e723b374f1a99851f7abb",
+  "class_state_sha256": "7cb14aabc200798300fb1f1dc3f2086cf700e138ef6f489d7c66f238d586a0d5",
+  "kernel_source_commit": "3dd0ff94acd20334d57e8559f01b67754af22fbb",
+  "kernel_run_id": 48002758529,
+  "kernel_job_id": 147269676844,
+  "strict_lower_bound": "6.302931380183241298659005906785",
+  "arithmetic_run_id": 47978211953,
+  "arithmetic_job_id": 147180813442,
+  "scope": "Accepted physical theorem and exact conditional arithmetic; final public full-precision binding pending replay."
+}

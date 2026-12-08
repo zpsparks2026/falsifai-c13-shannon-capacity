@@ -1,0 +1,5 @@
+2026-12-08T06:56:52.5407026Z Build completed successfully (4267 jobs).
+2026-12-08T06:56:54.8365997Z 'C13Cert.independence' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T06:56:54.8366984Z 'C13Cert.c13LowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T06:56:54.8724527Z C13 K021 KERNEL-ONLY Lean certificate: Theta(C13) >= 6.302931380183241 compiled; no sorry; standard axioms only (propext, Classical.choice, Quot.sound).
+2026-12-08T06:56:56.4329751Z SHA256 digest of uploaded artifact zip is 33623bf02ab8660a45537946b0962e037499674fbc5766d83f5406e930ca003c

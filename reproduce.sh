@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # C13 public mathematical supplement: clean Lean replay driver.
-# This staging script is inert until the reviewed certificate package is present.
+# Exact source, compiler and full-precision theorem audit.
 set -euo pipefail
 cd "$(dirname "$0")"
-for f in certificate/frozen-candidate.json certificate/class-state.json.zlib C13/Main.lean C13/ExactArithmetic.lean C13/ExactEndpoint.lean lake-manifest.json lean-toolchain SOURCE_SHA256SUMS; do
+for f in certificate/frozen-candidate.json certificate/class-state.json.zlib C13/Main.lean C13/ExactArithmetic.lean C13/ExactEndpoint.lean lake-manifest.json lean-toolchain SOURCE_BLOBS.tsv; do
   test -f "$f" || { echo "Reviewed release package incomplete: $f" >&2; exit 2; }
 done
-sha256sum -c SOURCE_SHA256SUMS
+bash verify-source.sh
 test "$(cat lean-toolchain)" = leanprover/lean4:v4.36.0
 echo 'a6b09f81b4321fa781f7ce0bced078755bb6b5be783e723b374f1a99851f7abb  certificate/frozen-candidate.json' | sha256sum -c -
 echo '7cb14aabc200798300fb1f1dc3f2086cf700e138ef6f489d7c66f238d586a0d5  certificate/class-state.json.zlib' | sha256sum -c -
