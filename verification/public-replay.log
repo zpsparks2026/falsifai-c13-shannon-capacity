@@ -1,0 +1,12 @@
+2026-12-08T09:04:52.5760687Z info: C13/Main.lean:53:0: 'C13Cert.independence' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T09:04:52.5761241Z info: C13/Main.lean:54:0: 'C13Cert.c13LowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T09:05:00.3826190Z info: C13/ExactEndpoint.lean:19:0: 'C13Cert.releaseMassMatch' does not depend on any axioms
+2026-12-08T09:05:00.3826775Z info: C13/ExactEndpoint.lean:20:0: 'C13Cert.strictLowerBound30' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T09:05:00.5894919Z Build completed successfully (18313 jobs).
+2026-12-08T09:05:03.1727867Z 'C13Cert.independence' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T09:05:03.1754145Z 'C13Cert.c13LowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T09:05:07.1894639Z 'C13Cert.releaseMassMatch' does not depend on any axioms
+2026-12-08T09:05:07.1895503Z 'C13Cert.strictLowerBound30' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T09:05:07.5738756Z C13 exact unconditional kernel theorem passed with standard axioms only.
+2026-12-08T09:05:08.4888972Z SHA256 digest of uploaded artifact zip is 9f488521fc7b7498071ab634d0b35730cd355d151d5720608b06b31fb04c2f35
+2026-12-08T09:05:08.9358065Z Artifact c13-k021-public-kernel-replay.zip successfully finalized. Artifact ID 16151297555
