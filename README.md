@@ -7,7 +7,7 @@ The unconditional theorem `C13Cert.c13LowerBound` proves
 
 `Theta(C13) >= 6.302931380183241`.
 
-The exact frozen independent-set construction in dimension 522 yields the strict 30-decimal endpoint `Theta(C13) > 6.302931380183241298659005906785`. The full-precision arithmetic and conditional implication passed a separate Lean kernel check. The additional binding theorem `C13Cert.strictLowerBound30` in [C13/ExactEndpoint.lean](C13/ExactEndpoint.lean) is included for the final public reproduction; its end-to-end compilation is pending at staging. No completed public replay is claimed yet.
+The exact frozen independent-set construction in dimension 522 yields the strict 30-decimal endpoint `Theta(C13) > 6.302931380183241298659005906785`. The full-precision arithmetic and conditional implication passed a separate Lean kernel check. The additional binding theorem `C13Cert.strictLowerBound30` in [C13/ExactEndpoint.lean](C13/ExactEndpoint.lean) has passed the [public fresh-checkout Lean replay](https://github.com/zpsparks2026/falsifai-c13-shannon-capacity/actions/runs/48023902904), with 18,313 build jobs and exactly the three standard axioms. The strict 30-decimal endpoint is now certified end to end.
 
 The original K021 kernel-only proof completed 4,267 build jobs with exactly `propext`, `Classical.choice`, and `Quot.sound`. The earlier native-computation-dependent proof is superseded by this kernel-only result.
 
@@ -41,7 +41,7 @@ The construction refines the Buys–Polak–Zuiddam (BPZ) C₁₃ construction, 
 
 ## Trust
 - There is no `sorry`.
-- **Kernel-only.** `independence` and `c13LowerBound` depend only on `propext`, `Classical.choice` and `Quot.sound`.
+- **Kernel-only.** `independence`, `c13LowerBound`, and `strictLowerBound30` depend only on `propext`, `Classical.choice` and `Quot.sound`.
 - There is no `native_decide`, `implemented_by` or extern. Finite computation proofs use kernel-checked decisions rather than native-evaluation axioms.
 - The four inherited BPZ base files preserve their mathematical statements, with import adaptation and the documented proof-only substitution `native_decide` → `decide +kernel`.
 - Run `lake env lean C13/Main.lean` to print the axiom report.
