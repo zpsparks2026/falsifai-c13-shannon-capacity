@@ -1,0 +1,66 @@
+name: C13 K021 public kernel replay
+# Source package and manifest must be present. Do not create the marker
+# before the actual standard-only physical proof and exact endpoint gate.
+on:
+  push:
+    branches: ["publication/c13-k021-kernel-20261207", "main"]
+    paths: ["verification/replay-source.json"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: c13-k021-public-kernel-replay
+  cancel-in-progress: false
+jobs:
+  replay:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Check reviewed package manifest and frozen certificate
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,json,pathlib,re
+          p=pathlib.Path("verification/replay-source.json")
+          m=json.loads(p.read_text())
+          assert m["candidate_sha256"]==hashlib.sha256(pathlib.Path("certificate/frozen-candidate.json").read_bytes()).hexdigest()=="a6b09f81b4321fa781f7ce0bced078755bb6b5be783e723b374f1a99851f7abb"
+          assert m["class_state_sha256"]==hashlib.sha256(pathlib.Path("certificate/class-state.json.zlib").read_bytes()).hexdigest()=="7cb14aabc200798300fb1f1dc3f2086cf700e138ef6f489d7c66f238d586a0d5"
+          assert re.fullmatch("[0-9a-f]{40}",m["kernel_source_commit"])
+          assert type(m["kernel_run_id"]) is int and m["kernel_run_id"]>0
+          assert type(m["kernel_job_id"]) is int and m["kernel_job_id"]>0
+          assert m["strict_lower_bound"]=="6.302931380183241298659005906785"
+          PY
+          sha256sum -c SOURCE_SHA256SUMS
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.36.0
+      - name: Install exact Lean 4.36.0 compiler
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends zstd
+          cd "$RUNNER_TEMP"
+          curl -fL --retry 2 --max-time 180 -o lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst
+          echo '2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.36.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Rebuild exact unconditional C13 kernel theorem
+        run: |
+          set -euo pipefail
+          bash -n reproduce.sh
+          timeout --kill-after=30s 45m bash reproduce.sh
+      - name: Preserve actual compiler and axiom logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: c13-k021-public-kernel-replay
+          path: |
+            build.log
+            axioms-main.log
+            axioms-endpoint.log
+            verification-result.json
+            SOURCE_SHA256SUMS
+            verification/replay-source.json
+          if-no-files-found: warn
+          retention-days: 30
