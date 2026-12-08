@@ -1,0 +1,76 @@
+{
+  "scope": "Public fresh-checkout exact proof build, no previous project proof cache; not independent human or registry acceptance",
+  "source_commit": "1861c5b0d66eb2f761cc2d64877ceca403dc55d8",
+  "run_id": 48023902904,
+  "job_id": 147331592719,
+  "lean": "4.36.0",
+  "build_jobs": 18313,
+  "candidate_sha256": "a6b09f81b4321fa781f7ce0bced078755bb6b5be783e723b374f1a99851f7abb",
+  "strict_lower_bound": "6.302931380183241298659005906785",
+  "theorems": {
+    "C13Cert.independence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "C13Cert.c13LowerBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "C13Cert.strictLowerBound30": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "job_steps": [
+    {
+      "name": "Set up job",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+      "conclusion": "success"
+    },
+    {
+      "name": "Check reviewed package manifest and frozen certificate",
+      "conclusion": "success"
+    },
+    {
+      "name": "Reproduce generated physical proof from exact public pins",
+      "conclusion": "success"
+    },
+    {
+      "name": "Install exact Lean 4.36.0 compiler",
+      "conclusion": "success"
+    },
+    {
+      "name": "Rebuild exact unconditional C13 kernel theorem",
+      "conclusion": "success"
+    },
+    {
+      "name": "Preserve actual compiler and axiom logs",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+      "conclusion": "success"
+    },
+    {
+      "name": "Complete job",
+      "conclusion": "success"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 16151297555,
+      "name": "c13-k021-public-kernel-replay",
+      "sha256": "sha256:9f488521fc7b7498071ab634d0b35730cd355d151d5720608b06b31fb04c2f35",
+      "bytes": 4446,
+      "expired": false
+    }
+  ],
+  "actual_log_excerpt": "verification/public-replay.log",
+  "note": "Actual successful job and raw compiler transcript inspected; archive digest from Actions metadata, not a permanent original ZIP copy."
+}
